@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year My Wife ♥</title>
+<meta name="claude:search" content="A romantic Happy New Year greeting with five animated love-note pages in English and Urdu. Tap the heart buttons to open each page, with cute cartoon couples and hearts bursting on every tap.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Quicksand,sans-serif;color:#4a1638;background:#2b0f3a;overflow:hidden;user-select:none}
+.page{position:fixed;inset:0;display:none;overflow-y:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--bg)}
+.page.on{display:flex;flex-direction:column;align-items:center}
+.box{margin:auto;max-width:460px;width:100%;position:relative;z-index:2}
+.card{background:#fffafcdd;border-radius:120px 120px 28px 28px;padding:28px 18px 22px;border:3px double #e75a8d;box-shadow:0 12px 40px #0004}
+h1{font:700 2.3rem 'Dancing Script',cursive;color:#c2185b;margin:6px 0}
+p{margin:12px 0;line-height:1.7}
+.ur{font-family:'Noto Naskh Arabic',serif;font-size:1.25rem;line-height:2.3;direction:rtl}
+svg{width:min(250px,70vw);animation:bob 2.4s ease-in-out infinite}
+button{font:700 1rem Quicksand,sans-serif;border:0;border-radius:50px;padding:13px 22px;margin:7px;color:#fff;background:linear-gradient(135deg,#ff5c8d,#b5179e);cursor:pointer;box-shadow:0 6px 18px #b5179e66;animation:beat 1.4s infinite}
+button:focus-visible{outline:3px solid #ffd166}
+.menu button{display:block;width:100%;margin:10px 0}
+.fx{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.fx i{position:absolute;font-style:normal;animation:var(--a) var(--d) linear infinite;animation-delay:var(--w)}
+.tap{position:fixed;z-index:9;pointer-events:none;animation:pop 1.2s ease-out forwards}
+.heart{animation:heart 1.2s ease}.flip{animation:flip 1.1s ease}.curtain{animation:curtain 1.2s ease}.spin{animation:spin 1.1s ease}.rise{animation:rise 1.1s cubic-bezier(.2,1.4,.4,1)}.soft{animation:soft .7s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes beat{15%,45%{transform:scale(1.06)}30%{transform:scale(1)}}
+@keyframes fall{from{transform:translateY(-10vh)}to{transform:translate(40px,110vh) rotate(360deg)}}
+@keyframes up{from{transform:translateY(110vh)}to{transform:translate(-30px,-10vh)}}
+@keyframes twinkle{50%{opacity:.1;transform:scale(1.6)}}
+@keyframes burst{0%{transform:scale(0);opacity:1}70%,100%{transform:scale(2.6);opacity:0}}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}}
+@keyframes heart{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+@keyframes flip{from{transform:perspective(900px) rotateY(90deg);opacity:0}}
+@keyframes curtain{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0)}}
+@keyframes spin{from{transform:rotate(-540deg) scale(0)}}
+@keyframes rise{from{transform:translateY(100%)}}
+@keyframes soft{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.tap,.fx{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Cute cartoon couple drawn with SVG (no internet images needed)
+function pet(x, color, ears, girl) {
+  var e = {
+    bear: '<circle cx="-30" cy="-32" r="15"/><circle cx="30" cy="-32" r="15"/>',
+    bunny: '<ellipse cx="-18" cy="-55" rx="11" ry="30"/><ellipse cx="18" cy="-55" rx="11" ry="30"/>',
+    cat: '<path d="M-40-10L-36-52L-6-36ZM40-10L36-52L6-36Z"/>'
+  }[ears];
+  return '<g transform="translate(' + x + ',105)"><g fill="' + color + '"><ellipse cy="55" rx="32" ry="36"/>' + e + '<circle r="42"/></g>' +
+    '<g fill="#3b1c32"><circle cx="-15" cy="-4" r="5"/><circle cx="15" cy="-4" r="5"/></g>' +
+    '<g fill="#ff6f91" opacity=".6"><circle cx="-26" cy="11" r="7"/><circle cx="26" cy="11" r="7"/></g>' +
+    '<path d="M-9 12q9 11 18 0" fill="none" stroke="#3b1c32" stroke-width="3" stroke-linecap="round"/>' +
+    (girl ? '<path d="M14-36l18-11v22zm0 0l-18-11v22z" fill="#e91e63"/>' : '') + '</g>';
+}
+function couple(type, a, b, prop) {
+  return '<svg viewBox="0 0 240 200" role="img" aria-label="cute couple">' + pet(70, a, type) + pet(170, b, type, true) +
+    '<text x="120" y="175" font-size="44" text-anchor="middle">' + prop + '</text></svg>';
+}
+// Adds the stylish marks to Urdu text
+function style(t) {
+  return t.replace(/([بپتٹثجچحخسشصضطظعغفقکگمنیئہ])(?=[ا-غف-ۓ])(?!ھ)/g, '$1ـّۡـ');
+}
+var P = [
+ { name: "Hold my hand 🫶", bg: "linear-gradient(#ffc2d9,#fbe0ff)", open: "heart", a: "fall", ic: ["🌸","💮","🌷"],
+   art: couple("bear","#c98b5e","#e8b48a","💐"), title: "Happy New Year My Wife ♥️",
+   text: ["Will you hold my hand through every new beginning 🫶🫰🥹","Will you keep making beautiful memories with me in every season of life 🫂🤌🏻💗","I pray this new year brings endless happiness, peace and blessings into your life, my dear 🎀💗","You are my favourite hello and my safest home. 🏡"] },
+ { name: "Mere Humsafar 🌍", bg: "linear-gradient(#14123f,#6a2c91)", open: "flip", a: "twinkle", ic: ["✨","⭐","🌙"],
+   art: couple("bunny","#d9d2f2","#ffd6e7","🌙"), title: "Mere Humsafar",
+   ur: ["نیا سال مبارک ہو میرے ہمسفر ♥️🌍","تمہارا ساتھ میرے لیے اللّٰہ کی ایک خوبصورت نعمت ہے 🥹🫠🫀","گزرے ہوئے سال کی ہر خوبصورت یاد میرے دل میں محفوظ ہے 🌸"],
+   text: ["Har raat ke sitaron se zyada, mujhe tumhari muskurahat pyari hai. ✨"] },
+ { name: "My Wish 🎈", bg: "linear-gradient(#9fe3f5,#ffe3ec)", open: "curtain", a: "up", ic: ["🎈","🫧","💗"],
+   art: couple("cat","#ffc46b","#fff1d6","🎈"), title: "Meri Khwahish",
+   text: ["I don't wish for a perfect year, I just pray for a year full of understanding, loyalty, respect and happiness ♥️","With you, even ordinary days feel like a celebration. 🥂"],
+   ur: ["میری دعا ہے کہ اللّٰہ ہمیں ہر مشکل میں ایک دوسرے کا سہارا بنائے 🤲🏻🥹"] },
+ { name: "Dua for You 🤲🏻", bg: "linear-gradient(#ffd9a8,#f7a1c4)", open: "spin", a: "burst", ic: ["🎆","🎇","💖"],
+   art: couple("bear","#f7efe6","#ffc9de","🤍"), title: "Meri Dua",
+   text: ["May Allah protect you from every sadness, bless your every step and fulfill all your beautiful dreams. Ameen 🤍","Your happiness is the sweetest prayer of my heart. 🌹"],
+   ur: ["سنو جان! نئے سال میں بس ایک ہی خواہش ہے کہ ہماری زندگی میں محبت، عزت اور سکون ہمیشہ قائم رہے 🥺♥️"] },
+ { name: "My Forever Person 🔐", bg: "linear-gradient(#5c0a33,#d6336c)", open: "rise", a: "up", ic: ["❤️","💕","💞"],
+   art: couple("cat","#b9a1e3","#ffb3c6","💍"), title: "Forever Yours",
+   text: ["Here's to another year of prayers, smiles and beautiful memories. Happy New Year once again, My Forever Person 🎀🔐🌍♥️","Aaj, kal aur hamesha, sirf tum. ♾️❤️"] }
+];
+var app = document.getElementById("app");
+function fx(a, ic) {
+  var h = '<div class="fx">';
+  for (var i = 0; i < 22; i++) {
+    var still = a === "twinkle" || a === "burst";
+    h += '<i style="left:' + Math.random()*95 + '%;' + (still ? 'top:' + Math.random()*95 + '%;' : 'top:0;') +
+      'font-size:' + (12 + Math.random()*18) + 'px;--a:' + a + ';--d:' + (still ? 2 + Math.random()*2 : 6 + Math.random()*6) +
+      's;--w:-' + Math.random()*8 + 's">' + ic[i % 3] + '</i>';
+  }
+  return h + '</div>';
+}
+function lines(list, cls) {
+  return (list || []).map(function (t) { return '<p class="' + cls + '">' + (cls ? style(t) : t) + '</p>'; }).join("");
+}
+var menu = P.map(function (p, i) { return '<button onclick="go(' + i + ')">♥ ' + p.name + '</button>'; }).join("");
+app.innerHTML = '<section class="page on" style="--bg:linear-gradient(160deg,#2b0f3a,#c2185b)">' + fx("fall", ["💗","🌹","✨"]) +
+  '<div class="box card menu">' + couple("bear","#c98b5e","#ffc9de","💌") + '<h1>Happy New Year<br>My Wife ♥️🫀</h1><p>Har love button mein ek surprise hai. Kholo 🥹</p>' + menu + '</div></section>' +
+  P.map(function (p, i) {
+    var next = i < 4 ? '<button onclick="go(' + (i+1) + ')">♥ Next surprise</button>' : '';
+    return '<section class="page" style="--bg:' + p.bg + '">' + fx(p.a, p.ic) + '<div class="box card">' + p.art + '<h1>' + p.title + '</h1>' +
+      (i === 1 ? lines(p.ur, "ur") + lines(p.text, "") : lines(p.text, "") + lines(p.ur, "ur")) +
+      next + '<button onclick="go(-1)">♥ Home</button></div></section>';
+  }).join("");
+var pages = document.querySelectorAll(".page");
+function go(i) {
+  pages.forEach(function (s) { s.className = "page"; });
+  var s = pages[i + 1];
+  s.scrollTop = 0;
+  s.className = "page on " + (i < 0 ? "soft" : P[i].open);
+}
+// Hearts on every screen tap
+document.addEventListener("pointerdown", function (e) {
+  var icons = ["❤️","💖","💕","💘","💗"];
+  for (var i = 0; i < 9; i++) {
+    var h = document.createElement("span");
+    h.className = "tap";
+    h.textContent = icons[i % 5];
+    h.style.left = e.clientX - 10 + "px";
+    h.style.top = e.clientY - 10 + "px";
+    h.style.setProperty("--x", (Math.random()*200 - 100) + "px");
+    h.style.setProperty("--y", (-Math.random()*180 + 40) + "px");
+    document.body.appendChild(h);
+    setTimeout(function (n) { n.remove(); }, 1200, h);
+  }
+});
+</script>
+</body>
+</html>
